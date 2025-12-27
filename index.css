@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  /* "Cognitive Clarity" Palette - Soft, Focused, Scientific */
+  --color-background: hsl(210 20% 98%); /* Very light cool gray */
+  --color-foreground: hsl(220 40% 20%); /* Deep charcoal blue */
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 40% 20%);
+
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 40% 20%);
+
+  --color-primary: hsl(225 60% 55%); /* Intellectual Blue */
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(210 20% 90%); /* Light structural gray */
+  --color-secondary-foreground: hsl(220 40% 20%);
+
+  --color-muted: hsl(210 20% 94%);
+  --color-muted-foreground: hsl(220 20% 45%);
+
+  --color-accent: hsl(225 60% 95%); /* Very light primary wash */
+  --color-accent-foreground: hsl(225 60% 45%);
+
+  --color-destructive: hsl(0 70% 60%); /* Soft Red */
+  --color-destructive-foreground: hsl(0 0% 100%);
+  
+  --color-success: hsl(150 50% 50%); /* Calm Green */
+  --color-success-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(220 15% 90%);
+  --color-input: hsl(220 15% 90%);
+  --color-ring: hsl(225 60% 55%);
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom Utility for a nice 3D-ish pressed effect on cards/buttons */
+.tactile-card {
+  @apply transition-all duration-200 border border-black/5 shadow-[0_4px_0_0_rgba(0,0,0,0.05)];
+}
+.tactile-card:active {
+  @apply translate-y-[2px] shadow-none;
+}
